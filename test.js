@@ -1,0 +1,6 @@
+const assert = require('node:assert/strict')
+const analyze = require('./engine.js')
+assert.equal(analyze('abab').status,'2 tokens')
+assert.equal(analyze('abc').status,'3 tokens')
+assert.equal(analyze('é').details[0],'2 bytes')
+console.log('Pairloom tests passed')
