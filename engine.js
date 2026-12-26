@@ -20,7 +20,7 @@ function analyze(input) {
     history.push(display(a)+' + '+display(b)+' → '+display(a+b)+'   ×'+(tokens.length-next.length))
     tokens=next
   }
-  return {status:tokens.length+' tokens',details:[start+' bytes',history.length+' merge rules'],
+  return {status:tokens.length+(tokens.length===1?' token':' tokens'),details:[start+(start===1?' byte':' bytes'),history.length+(history.length===1?' merge rule':' merge rules')],
     output:tokens.map(t=>'['+display(t)+']').join(' ')+'\n\n'+(history.join('\n')||'No repeated pairs.')}
 }
 
