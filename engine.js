@@ -22,7 +22,7 @@ function analyze(input, steps=12) {
     tokens=next
   }
   return {tokens:tokens.map(display), history, status:tokens.length+(tokens.length===1?' token':' tokens'),details:[start+(start===1?' byte':' bytes'),history.length+(history.length===1?' merge rule':' merge rules')],
-    output:tokens.map(t=>'['+display(t)+']').join(' ')+'\n\n'+(history.join('\n')||steps?'No repeated pairs.':'Raw bytes before merging.')}
+    output:tokens.map(t=>'['+display(t)+']').join(' ')+'\n\n'+(history.join('\n')||(steps?'No repeated pairs.':'Raw bytes before merging.'))}
 }
 
 if (typeof module !== 'undefined') module.exports = analyze
