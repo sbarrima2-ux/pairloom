@@ -19,7 +19,7 @@ Copy or download the result. Share copies the demo URL without your input. Proce
 
 ## How it works
 
-Learns up to 12 merges on UTF-8 bytes. Non-ASCII bytes appear in hex. This demo covers the tokenizer stage only.
+Choose up to 32 merges on 16,000 UTF-8 bytes. Brackets, backslashes and non-ASCII bytes appear in hex. ␣ marks a space and ↵ marks a newline.
 
 
 

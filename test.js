@@ -3,4 +3,13 @@ const analyze = require('./engine.js')
 assert.equal(analyze('abab').status,'2 tokens')
 assert.equal(analyze('abc').status,'3 tokens')
 assert.equal(analyze('é').details[0],'2 bytes')
+
+assert.deepEqual(analyze('[a]\\').tokens,['\\x5b','a','\\x5d','\\x5c'])
+assert.equal(analyze('abab',0).status,'4 tokens')
+assert.equal(analyze('abab',1).history.length,1)
+assert.deepEqual(analyze('aaaaa',1).tokens,['aa','aa','a'])
+assert.throws(()=>analyze('abc',33))
+assert.throws(()=>analyze('é'.repeat(8001)))
+assert.deepEqual(analyze('é',0).tokens,['\\xc3','\\xa9'])
+
 console.log('Pairloom tests passed')
